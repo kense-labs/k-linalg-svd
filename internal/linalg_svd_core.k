@@ -1,4 +1,4 @@
-namespace core;
+namespace linalg_svd_core;
 
 import std;
 import math;

@@ -2,7 +2,7 @@ namespace linalg_svd;
 
 import std;
 import math;
-import .internal.core;
+import .internal.linalg_svd_core;
 
 struct SvdResult {
     ok:           bool   = false,
@@ -39,7 +39,7 @@ fn singular_values(a: const f64[:], m: i64, n: i64) -> SvdResult {
             g[i * n + j] = acc;
         }
     }
-    core::jacobi_sym_eigenvalues(g[..], n);
+    linalg_svd_core::jacobi_sym_eigenvalues(g[..], n);
     let k = if m < n { m } else { n };
     var out = SvdResult { ok: true, rc: 0, count: k, frobenius_sq: frob2, .. };
     var tmp: f64[6] = [0.0; 6];
@@ -47,7 +47,7 @@ fn singular_values(a: const f64[:], m: i64, n: i64) -> SvdResult {
         let ev = g[i * n + i];
         tmp[i] = if ev > 0.0 { sqrt(ev) } else { 0.0 };
     }
-    core::sort_desc(tmp[..], n);
+    linalg_svd_core::sort_desc(tmp[..], n);
     for i in 0..k { out.sigma[i] = tmp[i]; }
     return out;
 }
