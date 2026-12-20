@@ -1,6 +1,6 @@
 # k-linalg-svd
 
-K1608 · 奇异值分解 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1608 · 奇异值分解 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 通过对称 Gram 矩阵 A^T A 的循环 Jacobi 特征分解计算非负降序奇异值与条件数。
 
@@ -11,7 +11,7 @@ K1608 · 奇异值分解 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import linalg_svd;`：
 
 ```sh
-k add kense-labs/k-linalg-svd --version "^0.1.0"
+k add kense-labs/k-linalg-svd --version "^0.1.1"
 k lock
 k audit
 ```
